@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Check (or refresh) the pins that no dependency bot understands.
+"""Check (or refresh) the hand-rolled pins.
 
-Dependabot keeps `uv.lock` and the GitHub Actions up to date. The remaining
-pins are hand-rolled and live in this repository's own files:
+`uv.lock` is regenerated with `make lock`, and the GitHub Actions pins are
+edited directly. The pins this tool handles live in this repository's own
+files:
 
 * the KiCad base image digest        -> docker/kicad-digests.txt + Dockerfile ARGs
 * the pip bootstrap wheel            -> docker/Dockerfile (ARG PIP_*)

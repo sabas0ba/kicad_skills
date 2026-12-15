@@ -1,8 +1,8 @@
 name: Refresh pins
 
-# The pins Dependabot cannot see: the KiCad base image digest and the pip / uv
-# bootstrap wheels. Manual-only (workflow_dispatch): this repository does not
-# allow Actions to open pull requests, so the job pushes the update to the
+# The hand-rolled pins: the KiCad base image digest and the pip / uv bootstrap
+# wheels. Manual-only (workflow_dispatch): this repository does not allow
+# Actions to open pull requests, so the job pushes the update to the
 # `automation/refresh-pins` branch and links to the PR creation page in the run
 # summary - opening the pull request stays a human act. The default KiCad
 # release is never bumped automatically either; that changes what every review
