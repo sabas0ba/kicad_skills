@@ -97,7 +97,9 @@ ahead of the priority nets and the log says so: that is a floorplan with no
 room for it, which is the placement's problem to fix, not a reason to declare
 the net special.
 
-The golden CI matrix uses KiCad 9.0.9 for generation, gates and renders. Each
+The golden CI matrix uses KiCad 9.0.9 for generation, gates and renders. It
+runs only when the CI workflow is started by hand (`workflow_dispatch`), not on
+pushes or pull requests; reproduce it locally with the commands below. Each
 example runs independently with fail-fast disabled, so a failed or slow FPGA
 iteration does not suppress the other four designs' evidence. Each job also
 regenerates from the populated route cache and compares the result with the

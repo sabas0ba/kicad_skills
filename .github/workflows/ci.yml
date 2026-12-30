@@ -57,6 +57,10 @@ jobs:
 
   golden-examples:
     name: golden (${{ matrix.example }})
+    # A cold route of the FPGA board takes over an hour, so this matrix runs
+    # only when the workflow is started by hand. Reproduce it locally before
+    # pushing a change that moves copper (AGENTS.md).
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     # With the route cache warm every example finishes in minutes. The limit is
     # for the run that misses it, which is the FPGA board routed cold: 71
